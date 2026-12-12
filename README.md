@@ -111,15 +111,14 @@ poetry run python -m src.validator reports/pipeline/dirty.csv reports/pipeline/c
 poetry run python -m src.analyzer reports/pipeline/clean.csv --out reports/pipeline/analysis
 
 ## Структура
-config/config.yaml          пороги и интервал
-data/control/               набор для настройки (seed 42)
-data/final/                 набор для финальной проверки (seed 1234)
-src/generator.py            генератор контрольных журналов
-src/analyzer.py             анализатор
-src/validator.py            валидатор (референс для pipeline)
-src/make_results_table.py   генерация таблицы результатов
-tests/test_analyzer.py      10 автотестов анализатора
-tests/test_validator.py     5 автотестов валидатора
-examples/                   примеры отчётов
+- config/config.yaml          пороги и интервал
+- data/control/               набор для настройки (seed 42)
+- data/final/                 набор для финальной проверки (seed 1234)
+- src/generator.py            генератор контрольных журналов
+- src/validator.py            валидатор (референс для pipeline)
+- src/make_results_table.py   генерация таблицы результатов
+- tests/test_analyzer.py      10 автотестов анализатора
+- tests/test_validator.py     5 автотестов валидатора
+- examples/                   примеры отчётов
 
 
