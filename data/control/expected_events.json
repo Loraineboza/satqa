@@ -1,0 +1,38 @@
+{
+  "stable.csv": {
+    "episodes": [],
+    "missing": []
+  },
+  "rising_delay.csv": {
+    "episodes": [
+      {
+        "start": "2026-01-01 00:00:20",
+        "end": "2026-01-01 00:00:40"
+      }
+    ],
+    "missing": []
+  },
+  "losses.csv": {
+    "episodes": [
+      {
+        "start": "2026-01-01 00:00:20",
+        "end": "2026-01-01 00:00:40"
+      }
+    ],
+    "missing": []
+  },
+  "single_spike.csv": {
+    "episodes": [],
+    "missing": []
+  },
+  "missing_seconds.csv": {
+    "episodes": [],
+    "missing": [
+      {
+        "start": "2026-01-01 00:00:25",
+        "end": "2026-01-01 00:00:35",
+        "duration_seconds": 10
+      }
+    ]
+  }
+}

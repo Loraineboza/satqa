@@ -1,0 +1,4 @@
+interval_seconds: 1
+delay_threshold_ms: 150.0
+loss_threshold_pct: 2.0
+min_episode_duration_seconds: 3

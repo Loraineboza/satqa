@@ -1,0 +1,29 @@
+{
+  "source": "data/control/rising_delay.csv",
+  "config": {
+    "interval_seconds": 1,
+    "delay_threshold_ms": 150.0,
+    "loss_threshold_pct": 2.0,
+    "min_episode_duration_seconds": 3
+  },
+  "summary": {
+    "median_delay_ms": 53.5555,
+    "p95_delay_ms": 437.96944999999994,
+    "avg_loss_pct": 0.4627666666666667,
+    "degraded_time_ratio_pct": 33.33333333333333,
+    "episode_count": 1,
+    "missing_count": 0,
+    "measured_rows": 60
+  },
+  "episodes": [
+    {
+      "start": "2026-01-01 00:00:20",
+      "end": "2026-01-01 00:00:40",
+      "duration_seconds": 20,
+      "reason": "delay",
+      "max_delay_ms": 483.23,
+      "avg_loss_pct": 0.42910000000000004
+    }
+  ],
+  "missing": []
+}

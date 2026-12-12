@@ -1,0 +1,11 @@
+set,scenario,expected_episodes,found_episodes,expected_missing,found_missing,episode_bounds_ok,status
+control,stable.csv,0,0,0,0,True,ok
+control,rising_delay.csv,1,1,0,0,True,ok
+control,losses.csv,1,1,0,0,True,ok
+control,single_spike.csv,0,0,0,0,True,ok
+control,missing_seconds.csv,0,0,1,1,True,ok
+final,stable.csv,0,0,0,0,True,ok
+final,rising_delay.csv,1,1,0,0,True,ok
+final,losses.csv,1,1,0,0,True,ok
+final,single_spike.csv,0,0,0,0,True,ok
+final,missing_seconds.csv,0,0,1,1,True,ok

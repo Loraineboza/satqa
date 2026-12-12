@@ -1,0 +1,20 @@
+[tool.poetry]
+name = "satellite-analyzer"
+version = "1.0.0"
+description = "Прототип анализатора качества спутникового интернет-соединения"
+authors = ["Твой псевдоним <ты@example.com>"]
+readme = "README.md"
+packages = [{include = "src"}]
+
+[tool.poetry.dependencies]
+python = ">=3.11,<3.13"
+pandas = "^2.2.0"
+numpy = "^2.4"
+pyyaml = "^6.0.4"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.0.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
