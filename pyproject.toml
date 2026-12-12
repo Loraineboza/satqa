@@ -2,7 +2,7 @@
 name = "satellite-analyzer"
 version = "1.0.0"
 description = "Прототип анализатора качества спутникового интернет-соединения"
-authors = ["Paul and Alex"]
+authors = ["Paul and Alex"] 
 readme = "README.md"
 packages = [{include = "src"}]
 
