@@ -21,8 +21,8 @@
 Ожидаемый интервал измерений — 1 секунда. Он задаётся в конфиге.
 
 ## Установка
-poetry env use /usr/bin/python3.12
-poetry install
+`poetry env use /usr/bin/python3.12`
+`poetry install`
 
 
 ## Генерация контрольных журналов
@@ -37,12 +37,12 @@ poetry install
 `expected_events.json` с эталонными границами событий.
 
 ## Запуск анализатора
-poetry run python -m src.analyzer data/control/rising_delay.csv --out reports/my_run
+`poetry run python -m src.analyzer data/control/rising_delay.csv --out reports/my_run`
 
 Отчёт появится в `reports/my_run/report.txt` и `reports/my_run/report.json`.
 
 ## Тесты
-poetry run pytest tests/ -v
+`poetry run pytest tests/ -v`
 
 15 тестов: 5 сценариев × 2 набора (control и final) для анализатора
 и 5 тестов для валидатора. Проверяют число эпизодов, число пропусков,
@@ -50,8 +50,8 @@ poetry run pytest tests/ -v
 в валидаторе.
 
 ## Таблица результатов
-poetry run python -m src.make_results_table
-cat tests/results_table.csv
+`poetry run python -m src.make_results_table`
+`cat tests/results_table.csv`
 
 Скрипт прогоняет все 10 сценариев анализатора и пишет фактическую таблицу
 «ожидаемое vs найденное» в `tests/results_table.csv`.
@@ -107,8 +107,8 @@ delay_ms > delay_threshold_ms или loss_pct > loss_threshold_pct.
 интервалу и пишет JSON-отчёт с номерами строк и причинами.
 
 ## Пример сквозного запуска:
-- poetry run python -m src.validator reports/pipeline/dirty.csv reports/pipeline/clean.csv --interval 1
-- poetry run python -m src.analyzer reports/pipeline/clean.csv --out reports/pipeline/analysis
+- `poetry run python -m src.validator reports/pipeline/dirty.csv reports/pipeline/clean.csv --interval 1`
+- `poetry run python -m src.analyzer reports/pipeline/clean.csv --out reports/pipeline/analysis`
 
 ## Структура
 - config/config.yaml          пороги и интервал
