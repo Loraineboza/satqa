@@ -99,22 +99,31 @@ def find_missing(df: pd.DataFrame, cfg: dict) -> list[dict]:
             })
     return missing
 
-
 def build_summary(df: pd.DataFrame, cfg: dict, episodes: list, missing: list) -> dict:
-    degraded = (
+    degraded_mask = (
         (df["delay_ms"] > cfg["delay_threshold_ms"])
         | (df["loss_pct"] > cfg["loss_threshold_pct"])
     )
+    degraded_samples_ratio = float(degraded_mask.mean() * 100)
+
+    episode_indices = set()
+    for e in episodes:
+        start = pd.Timestamp(e["start"])
+        end = pd.Timestamp(e["end"])
+        in_ep = df[(df["timestamp"] >= start) & (df["timestamp"] < end)]
+        episode_indices.update(in_ep.index.tolist())
+    confirmed_ratio = float(len(episode_indices) / len(df) * 100) if len(df) else 0.0
+
     return {
         "median_delay_ms": float(df["delay_ms"].median()),
         "p95_delay_ms": float(df["delay_ms"].quantile(0.95)),
         "avg_loss_pct": float(df["loss_pct"].mean()),
-        "degraded_time_ratio_pct": float(degraded.mean() * 100),
+        "degraded_samples_ratio_pct": degraded_samples_ratio,
+        "confirmed_episodes_time_ratio_pct": confirmed_ratio,
         "episode_count": int(len(episodes)),
         "missing_count": int(len(missing)),
         "measured_rows": int(len(df)),
     }
-
 
 def write_text_report(path: Path, summary: dict, episodes: list, missing: list) -> None:
     lines = ["=== ОТЧЁТ О КАЧЕСТВЕ СВЯЗИ ===", ""]
@@ -123,7 +132,8 @@ def write_text_report(path: Path, summary: dict, episodes: list, missing: list) 
     lines.append(f"  Медианная задержка: {summary['median_delay_ms']:.2f} мс")
     lines.append(f"  95-й процентиль задержки: {summary['p95_delay_ms']:.2f} мс")
     lines.append(f"  Средние потери: {summary['avg_loss_pct']:.2f} %")
-    lines.append(f"  Доля времени с ухудшением: {summary['degraded_time_ratio_pct']:.2f} %")
+    lines.append(f"  Доля измерений выше порога: {summary['degraded_samples_ratio_pct']:.2f} %")
+    lines.append(f"  Доля времени в подтверждённых эпизодах: {summary['confirmed_episodes_time_ratio_pct']:.2f} %")
     lines.append("")
     lines.append(f"Эпизоды ухудшения ({len(episodes)}):")
     if not episodes:

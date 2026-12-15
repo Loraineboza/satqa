@@ -4,7 +4,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
-
+import numpy as np
 import pandas as pd
 
 
@@ -17,15 +17,18 @@ def _row_reason(row: pd.Series) -> str | None:
         v = row[col]
         if pd.isna(v):
             return f"{col}: пустое или нечисловое"
+        if not np.isfinite(v):
+            return f"{col}: недопустимое значение"
         if v < 0:
             return f"{col}: отрицательное значение"
     v = row["loss_pct"]
     if pd.isna(v):
         return "loss_pct: пустое или нечисловое"
+    if not np.isfinite(v):
+        return "loss_pct: недопустимое значение"
     if v < 0 or v > 100:
         return "loss_pct: вне диапазона [0, 100]"
     return None
-
 
 def validate_journal(input_path: Path, output_path: Path, interval: int, report_path: Path) -> int:
     df = pd.read_csv(input_path)
@@ -40,7 +43,7 @@ def validate_journal(input_path: Path, output_path: Path, interval: int, report_
     valid_ts = ts_all.dropna().sort_values().drop_duplicates().reset_index(drop=True)
 
     interval_td = pd.Timedelta(int(interval), unit="s")
-    missing = []
+    missing_raw = []
     if len(valid_ts) >= 2:
         diffs = valid_ts.diff()
         for i in range(1, len(valid_ts)):
@@ -48,7 +51,7 @@ def validate_journal(input_path: Path, output_path: Path, interval: int, report_
                 gap_start = valid_ts.iloc[i - 1] + interval_td
                 gap_end = valid_ts.iloc[i]
                 duration = (gap_end - gap_start).total_seconds()
-                missing.append({
+                missing_raw.append({
                     "start": gap_start.strftime("%Y-%m-%d %H:%M:%S"),
                     "end": gap_end.strftime("%Y-%m-%d %H:%M:%S"),
                     "duration_seconds": int(duration),
@@ -83,6 +86,21 @@ def validate_journal(input_path: Path, output_path: Path, interval: int, report_
         })
     df_good = df_good[~dup_mask].drop(columns=["_orig_idx"]).reset_index(drop=True)
 
+    missing_after_cleaning = []
+    if len(df_good) >= 2:
+        diffs = df_good["timestamp"].diff()
+        for i in range(1, len(df_good)):
+            if diffs.iloc[i] > interval_td * 1.5:
+                gap_start = df_good.loc[i - 1, "timestamp"] + interval_td
+                gap_end = df_good.loc[i, "timestamp"]
+                duration = (gap_end - gap_start).total_seconds()
+                missing_after_cleaning.append({
+                    "start": gap_start.strftime("%Y-%m-%d %H:%M:%S"),
+                    "end": gap_end.strftime("%Y-%m-%d %H:%M:%S"),
+                    "duration_seconds": int(duration),
+                    "missing_measurements": int(duration // interval),
+                })
+
     output_path.parent.mkdir(parents=True, exist_ok=True)
     df_good.to_csv(output_path, index=False, float_format="%.3f")
 
@@ -96,12 +114,12 @@ def validate_journal(input_path: Path, output_path: Path, interval: int, report_
         "excluded_duplicates": len(duplicates),
         "errors": errors,
         "duplicates": duplicates,
-        "missing": missing,
+        "missing_raw": missing_raw,
+        "missing_after_cleaning": missing_after_cleaning,
     }
     report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     return 0
-
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("input", help="Входной CSV")

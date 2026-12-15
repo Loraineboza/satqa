@@ -122,3 +122,29 @@ delay_ms > delay_threshold_ms или loss_pct > loss_threshold_pct.
 - examples/                   примеры отчётов
 
 
+
+## Pipeline demo
+
+`examples/pipeline_demo/` содержит воспроизводимый пример полного цикла:
+грязный CSV → валидатор → очищенный CSV → анализатор → отчёты.
+`poetry run python -m src.validator examples/pipeline_demo/dirty.csv examples/pipeline_demo/clean.csv --interval 1`
+`poetry run python -m src.analyzer examples/pipeline_demo/clean.csv --out examples/pipeline_demo/analysis`
+
+`dirty.csv` содержит три типа ошибок (отрицательная задержка, потери > 100%,
+`inf`), один дубликат и пропуски. Валидатор исключает ошибочные строки
+и дубликаты, отдельно показывает пропуски в исходном логе (`missing_raw`)
+и пропуски после очистки (`missing_after_cleaning`). Анализатор строит
+отчёт по очищенному журналу.
+
+## Contributions
+
+- **Paul** — analyzer (`src/analyzer.py`), generator (`src/generator.py`),
+  analyzer tests (`tests/test_analyzer.py`), results table
+  (`src/make_results_table.py`).
+- **Alexander** — validator (`src/validator.py`), validator tests
+  (`tests/test_validator.py`).
+- **Both** — CSV format agreement, README, pipeline demo.
+
+`src/validator.py` — окончательная реализация валидатора на Python для этого
+репозитория. Отдельная утилита на Rust разрабатывается параллельно и в этот
+репозиторий не входит.

@@ -1,0 +1,32 @@
+{
+  "source": "examples/pipeline_demo/clean.csv",
+  "config": {
+    "interval_seconds": 1,
+    "delay_threshold_ms": 150.0,
+    "loss_threshold_pct": 2.0,
+    "min_episode_duration_seconds": 3
+  },
+  "summary": {
+    "median_delay_ms": 50.0,
+    "p95_delay_ms": 50.0,
+    "avg_loss_pct": 0.5,
+    "degraded_samples_ratio_pct": 0.0,
+    "confirmed_episodes_time_ratio_pct": 0.0,
+    "episode_count": 0,
+    "missing_count": 2,
+    "measured_rows": 4
+  },
+  "episodes": [],
+  "missing": [
+    {
+      "start": "2026-01-01 00:00:02",
+      "end": "2026-01-01 00:00:04",
+      "duration_seconds": 2
+    },
+    {
+      "start": "2026-01-01 00:00:05",
+      "end": "2026-01-01 00:00:15",
+      "duration_seconds": 10
+    }
+  ]
+}

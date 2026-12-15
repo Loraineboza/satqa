@@ -1,0 +1,57 @@
+{
+  "source": "examples/pipeline_demo/dirty.csv",
+  "output": "examples/pipeline_demo/clean.csv",
+  "interval_seconds": 1,
+  "total_rows": 8,
+  "accepted_rows": 4,
+  "excluded_errors": 3,
+  "excluded_duplicates": 1,
+  "errors": [
+    {
+      "row": 4,
+      "reason": "delay_ms: отрицательное значение"
+    },
+    {
+      "row": 5,
+      "reason": "loss_pct: вне диапазона [0, 100]"
+    },
+    {
+      "row": 8,
+      "reason": "delay_ms: недопустимое значение"
+    }
+  ],
+  "duplicates": [
+    {
+      "row": 7,
+      "reason": "дубликат timestamp 2026-01-01 00:00:04"
+    }
+  ],
+  "missing_raw": [
+    {
+      "start": "2026-01-01 00:00:05",
+      "end": "2026-01-01 00:00:10",
+      "duration_seconds": 5,
+      "missing_measurements": 5
+    },
+    {
+      "start": "2026-01-01 00:00:11",
+      "end": "2026-01-01 00:00:15",
+      "duration_seconds": 4,
+      "missing_measurements": 4
+    }
+  ],
+  "missing_after_cleaning": [
+    {
+      "start": "2026-01-01 00:00:02",
+      "end": "2026-01-01 00:00:04",
+      "duration_seconds": 2,
+      "missing_measurements": 2
+    },
+    {
+      "start": "2026-01-01 00:00:05",
+      "end": "2026-01-01 00:00:15",
+      "duration_seconds": 10,
+      "missing_measurements": 10
+    }
+  ]
+}

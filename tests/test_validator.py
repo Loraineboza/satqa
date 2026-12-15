@@ -85,11 +85,24 @@ def test_missing_detected() -> None:
     df = pd.read_csv(out)
     assert len(df) == 6
     r = json.loads(rep.read_text(encoding="utf-8"))
-    assert len(r["missing"]) == 1
-    assert r["missing"][0]["duration_seconds"] == 7
-    assert r["missing"][0]["missing_measurements"] == 7
+    assert len(r["missing_raw"]) == 1
+    assert r["missing_raw"][0]["duration_seconds"] == 7
+    assert len(r["missing_after_cleaning"]) == 1
 
-
+def test_inf_excluded() -> None:
+    rows = [_base_row(i) for i in range(5)]
+    rows[2]["delay_ms"] = float("inf")
+    rows[3]["loss_pct"] = float("-inf")
+    src = TMP / "inf.csv"
+    out = TMP / "inf_out.csv"
+    rep = TMP / "inf_report.json"
+    _write_csv(src, rows)
+    code = validate_journal(src, out, 1, rep)
+    assert code == 0
+    df = pd.read_csv(out)
+    assert len(df) == 3
+    r = json.loads(rep.read_text(encoding="utf-8"))
+    assert r["excluded_errors"] == 2
 def test_missing_column_returns_error() -> None:
     src = TMP / "no_col.csv"
     src.parent.mkdir(parents=True, exist_ok=True)
